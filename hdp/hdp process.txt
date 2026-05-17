@@ -1,0 +1,82 @@
+ECLIPSE
+Create project
+>File → New → Java Project
+
+Create Package
+> Right Click src
+→ New
+→ Package
+also delete module-info.java if its there
+
+PackageName:
+SalesCountry
+
+Add files
+Right click on SalesCountry -> add file -> class name salesMapper.java
+repeat for others
+paste code
+SAVE
+
+JAR files
+Right click project
+Build Path
+→ Configure Build Path
+→ Libraries
+→ Add External JARs
+add to classpath
+in hadoop/share/hadoop/mapreduce/
+hadoop-mapreduce-client-core-2.7.5.jar
+hadoop-mapreduce-client-common-2.7.5.jar
+
+in hadoop/share/hadoop/common/
+hadoop-common-2.7.5.jar
+APPLY and close
+
+Compile Project:
+Project → Clean
+no errors now.
+
+Export JAR File:
+File
+→ Export
+→ Java
+→ JAR file
+select destination folder
+select main class SalesCountryDriver
+
+ECLIPSE DONE
+
+
+
+> start-dfs.sh
+> start-yarn.sh
+> jps
+if namenode doesnt appear,
+> hdfs namenode -format and the star dfs and jps again. should appear now.
+> cd input2000
+> hdfs dfs -mkdir /input2000
+> hdfs dfs -put ~/input2000/access_log_short.csv /input2000
+to list hdfs files:
+> hdfs dfs -ls /
+> hadoop jar analyzelogs.jar /input2000 /output2000
+> hdfs dfs -cat /output2000/part-00000
+OUTPUT!!!!
+
+--------------------------------------------
+summary:
+start-all.sh
+
+jps
+
+hdfs dfs -mkdir /input2000
+
+hdfs dfs -put ~/input2000/access_log_short.csv /input2000
+
+cd ~/input2000
+
+hadoop jar analyzelogs.jar SalesCountry.SalesCountryDriver /input2000 /output2000
+this command doesnt work because of salesCountery.SalesCountryDriver thing. run without that
+
+hdfs dfs -cat /output2000/part-00000
+
+
